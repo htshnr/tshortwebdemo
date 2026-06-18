@@ -1,0 +1,246 @@
+@font-face {
+  font-family: "Satoshi";
+  src: url("./assets/satoshi-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: #000;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #fff;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 0;
+  margin: 0;
+  overflow-x: clip;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.site-shell {
+  width: min(calc(100% - clamp(2rem, 6vw, 8rem)), 96rem);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  height: 6.75rem;
+}
+
+@supports (padding: max(0px)) {
+  .site-shell {
+    padding-right: env(safe-area-inset-right);
+    padding-left: env(safe-area-inset-left);
+  }
+}
+
+.site-header a {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+article {
+  padding-bottom: 5rem;
+}
+
+h1 {
+  width: fit-content;
+  max-width: 52rem;
+  margin: 2.5rem auto;
+  color: #000;
+  font-size: clamp(2.25rem, 3vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.prose {
+  width: min(100%, 52rem);
+  margin-inline: auto;
+  color: #374151;
+  font-size: clamp(1.125rem, 1vw + 0.5rem, 1.3125rem);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.prose p {
+  margin: 0 0 1.5rem;
+}
+
+.prose h2 {
+  margin: 3.5rem 0 2rem;
+  color: #111827;
+  font-size: clamp(2rem, 2.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.prose strong {
+  color: #111827;
+  font-weight: 700;
+}
+
+.prose em {
+  color: #4b5563;
+  font-style: italic;
+  font-weight: 550;
+}
+
+figure {
+  width: min(58rem, 100%);
+  margin: 2rem auto 1.75rem;
+}
+
+figure img,
+figure video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  background: #111;
+  object-fit: contain;
+}
+
+figcaption {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0.7rem auto 0;
+  color: #6b7280;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.phone-shot img,
+.phone-shot figcaption {
+  width: min(100%, 18rem);
+}
+
+.portrait-video video {
+  width: auto;
+  max-height: min(68vh, 38rem);
+}
+
+@media (min-width: 100rem) {
+  .site-header {
+    height: 8rem;
+  }
+
+  article {
+    padding-bottom: 7rem;
+  }
+
+  .prose p {
+    margin-bottom: 1.75rem;
+  }
+
+  .prose h2 {
+    margin-top: 4.5rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .site-shell {
+    width: calc(100% - 2rem);
+  }
+
+  .site-header {
+    height: 6.75rem;
+    padding-inline: 1rem;
+  }
+
+  article {
+    padding-inline: 1rem;
+    padding-bottom: 3rem;
+  }
+
+  h1 {
+    margin: 2rem auto;
+    font-size: 1.875rem;
+    line-height: 1.15;
+  }
+
+  .prose {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .prose p {
+    margin-bottom: 1.25rem;
+  }
+
+  .prose h2 {
+    margin: 3rem 0 1.5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  figure {
+    width: 100%;
+    margin: 1.5rem 0 1.25rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .site-shell {
+    width: 100%;
+  }
+
+  .site-header,
+  article {
+    padding-inline: 1rem;
+  }
+}
+
+@media print {
+  .site-shell {
+    width: 100%;
+  }
+
+  article {
+    padding-bottom: 0;
+  }
+
+  figure {
+    width: 100%;
+    margin-inline: 0;
+    break-inside: avoid;
+  }
+}

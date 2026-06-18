@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="A walkthrough of Trueshort, a full-stack short-form streaming web app."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Trueshort</title>
+    <link rel="stylesheet" href="/walkthrough/brief.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a href="#top" aria-label="Back to the top">Hitesh Nair</a>
+      </header>
+
+      <main id="top">
+        <article>
+          <h1>Trueshort Demo</h1>
+
+          <div class="prose">
+            <p>
+              The simplest version would have been a homepage full of posters,
+              followed by a page with a video player on it.
+            </p>
+
+            <p>
+              That would technically be a streaming website, I suppose, but a
+              lot of interesting work still remains. How does someone decide
+              what to watch? What happens when an episode is paywalled? How do
+              we collect a viewer's reaction after the show ends? And how do we
+              manage all of this content behind the scenes?
+            </p>
+
+            <h2>Getting inside</h2>
+
+            <p>
+              Since this is a demo, I did not want the first task to be making
+              up an email address and password. The login page generates a
+              viewer profile automatically, and clicking it takes you inside.
+            </p>
+
+            <figure>
+              <img
+                src="/walkthrough/assets/login.webp"
+                alt="Trueshort profile picker on the login page."
+                loading="eager"
+                width="1440"
+                height="1100"
+              />
+              <figcaption>
+                The generated profile makes the demo one-click, while still
+                behaving like a persistent account.
+              </figcaption>
+            </figure>
+
+            <p>
+              It is not a pretend button, though. A viewer record is created in
+              DynamoDB and the browser receives a signed, HTTP-only session.
+              Ratings, recommendations and premium access remain attached to
+              this same user throughout the app.
+            </p>
+
+            <p>
+              Once that is done, a short splash animation plays before the
+              homepage. The homepage trailer waits until it is finished before
+              starting, so two animations are never fighting over the same
+              screen. Reduced-motion visitors get a shorter intro and a still
+              hero instead.
+            </p>
+
+            <figure>
+              <img
+                src="/walkthrough/assets/splash.webp"
+                alt="The animated Trueshort intro."
+                loading="lazy"
+                width="1440"
+                height="1100"
+              />
+              <figcaption>
+                The splash and homepage trailer are sequenced; reduced motion
+                shortens the intro and keeps the hero still.
+              </figcaption>
+            </figure>
+
+            <h2>The homepage</h2>
+
+            <p>
+              The homepage starts with one featured show, followed by a “For
+              you” section and the full library. Genres at the top filter the
+              catalog without navigating to another page.
+            </p>
+
+            <figure>
+              <img
+                src="/walkthrough/assets/home.webp"
+                alt="The Trueshort homepage."
+                loading="lazy"
+                width="1440"
+                height="1100"
+              />
+              <figcaption>
+                One featured show first, a prompt for personal recommendations
+                next, and the wider catalog below.
+              </figcaption>
+            </figure>
+
+            <p>
+              I wanted the show cards to help with the actual decision, not just
+              look nice in a grid. Hovering or focusing one reveals its genres,
+              synopsis and trailer. All of this happens inside the same 16:9
+              frame, so the other cards do not move around while you inspect it.
+            </p>
+
+            <figure>
+              <img
+                src="/walkthrough/assets/show-card-detail.webp"
+                alt="A show card revealing its plot description."
+                loading="lazy"
+                width="532"
+                height="356"
+              />
+              <figcaption>
+                The synopsis and trailer appear inside the card without changing
+                the grid around it.
+              </figcaption>
+            </figure>
+
+            <p>
+              Showing interest in a card also prefetches its watch page and
+              starts warming the video metadata. On mobile, where hovering would
+              be a rather ambitious interaction to depend on, trailers get a
+              proper play button and the genres move into their own scrollable
+              row.
+            </p>
+
+            <figure class="phone-shot">
+              <img
+                src="/walkthrough/assets/mobile-home.webp"
+                alt="The Trueshort homepage on a mobile screen."
+                loading="lazy"
+                width="390"
+                height="844"
+              />
+              <figcaption>
+                On mobile, account actions, the swipeable genre row and the
+                featured show each get their own space.
+              </figcaption>
+            </figure>
+
+            <h2>Watching a show</h2>
+
+            <p>
+              The watch page is deliberately straightforward: player first, then
+              show details, episodes and related titles. The player remains 16:9
+              before and during playback, so the page does not rearrange itself
+              when the video starts.
+            </p>
+
+            <figure>
+              <img
+                src="/walkthrough/assets/watch.webp"
+                alt="The Trueshort watch page."
+                loading="lazy"
+                width="1440"
+                height="1100"
+              />
+              <figcaption>
+                The player, show details, episode selector and related titles
+                all follow one vertical path.
+              </figcaption>
+            </figure>
+
+            <p>
+              Hovering or focusing the available episode shows a small plot
+              synopsis. On mobile, the same text is placed directly below the
+              grid. Premium episodes are marked with crowns.
+            </p>
+
+            <figure>
+              <img
+                src="/walkthrough/assets/episodes.webp"
+                alt="The episode selector with premium markers and a plot synopsis."
+                loading="lazy"
+                width="1296"
+                height="336"
+              />
+              <figcaption>
+                The active episode has a synopsis, while crown markers identify
+                premium episodes before they are selected.
+              </figcaption>
+            </figure>
+
+            <p>
+              Clicking one pauses the video and opens the paywall on top of the
+              watch page. I kept some of the page visible through the overlay so
+              the viewer does not feel like they were whisked away somewhere
+              else at the exact moment they tried to continue the show.
+            </p>
+
+            <figure>
+              <img
+                src="/walkthrough/assets/paywall.webp"
+                alt="The desktop Trueshort premium paywall."
+                loading="lazy"
+                width="1016"
+                height="712"
+              />
+              <figcaption>
+                The underlying watch page remains visible, keeping the offer
+                tied to the episode that opened it.
+              </figcaption>
+            </figure>
+
+            <p>
+              The dialog includes the plans, benefits, billing terms and show
+              artwork. It traps keyboard focus while open, returns focus when
+              closed, and saves the selected access to the viewer's account. On
+              mobile, all of that is reordered into one vertical path.
+            </p>
+
+            <figure class="phone-shot">
+              <img
+                src="/walkthrough/assets/mobile-paywall.webp"
+                alt="The Trueshort premium paywall on a mobile screen."
+                loading="lazy"
+                width="390"
+                height="844"
+              />
+              <figcaption>
+                The mobile version keeps the complete offer, but rearranges it
+                into a more useful reading order.
+              </figcaption>
+            </figure>
+
+            <h2>What happens after the video?</h2>
+
+            <p>
+              When an episode ends, Trueshort asks whether you disliked it, felt
+              “meh”, or loved it. After picking one, you can leave a note
+              explaining why.
+            </p>
+
+            <figure>
+              <img
+                src="/walkthrough/assets/post-watch-rating.webp"
+                alt="The post-watch rating dialog."
+                loading="lazy"
+                width="656"
+                height="400"
+              />
+              <figcaption>
+                The first step takes one click; the next asks for the useful
+                “why”.
+              </figcaption>
+            </figure>
+
+            <p>
+              I wanted the first step to be quick enough that people would
+              actually answer it, while still leaving room for
+              <strong>qualitative feedback while the episode is fresh</strong>.
+              Once submitted, the response is stored in DynamoDB for the content
+              team and updates the viewer's recommendations.
+            </p>
+
+            <p>
+              There is another branch to this flow.
+              <strong>If, and only if, the viewer submits “Loved it”,</strong>
+              the next state is a “Spread the word” composer with the show
+              artwork, an editable message, and a button to post it on X.
+            </p>
+
+            <figure>
+              <img
+                src="/walkthrough/assets/post-watch-share.webp"
+                alt="The post-watch share composer."
+                loading="lazy"
+                width="864"
+                height="522"
+              />
+              <figcaption>
+                This state appears only after “Loved it”. Neutral and unhappy
+                viewers are never asked to share the show.
+              </figcaption>
+            </figure>
+
+            <p>
+              The idea is pretty simple: if someone has just told us they loved
+              something, that is probably the best time to make sharing easy. It
+              creates a small word-of-mouth loop without permanently sticking
+              share buttons everywhere.
+            </p>
+
+            <p>
+              <strong>The same rating also updates “For you”.</strong> Before
+              the first rating, the section asks the viewer to rate something.
+              Afterwards, recommendation cards appear with a reason for each
+              pick.
+            </p>
+
+            <figure>
+              <img
+                src="/walkthrough/assets/recommendations.webp"
+                alt="Personalized recommendations on the Trueshort homepage."
+                loading="lazy"
+                width="1440"
+                height="444"
+              />
+              <figcaption>
+                After a rating, the warming-up message is replaced by personal
+                recommendations.
+              </figcaption>
+            </figure>
+
+            <p>
+              Under the hood, TF-IDF and cosine similarity compare show titles,
+              descriptions and genres. “Loved it” pulls similar titles upwards,
+              while “meh” and negative reactions push them down. Catalog rating
+              and readiness still form the baseline, so feedback adjusts the
+              list rather than starting from scratch.
+            </p>
+
+            <p>
+              “More like this” on the watch page uses the raw content
+              similarity. “For you” adds the viewer's ratings on top. In both
+              cases, it is actual catalog data doing the recommending.
+            </p>
+
+            <h2>The CMS</h2>
+
+            <p>
+              Of course, someone has to manage all these shows. I built a CMS
+              with a searchable, filterable catalog on the left, the editor in
+              the middle, and a live preview and readiness information on the
+              right.
+            </p>
+
+            <figure>
+              <img
+                src="/walkthrough/assets/cms.webp"
+                alt="The Trueshort content management system."
+                loading="lazy"
+                width="1440"
+                height="1100"
+              />
+              <figcaption>
+                The selected show, its fields, live preview and readiness score
+                are visible together.
+              </figcaption>
+            </figure>
+
+            <p>
+              The preview changes as the draft changes, new tags are normalised,
+              and unsaved work is marked. The CMS warns before a title switch or
+              page exit throws those changes away.
+            </p>
+
+            <p>
+              It is not only buttons, either. ⌘-K jumps to catalog search, and
+              ⌘-S saves the current record. If someone is going to use this tool
+              all day, saving them a few repetitive clicks is worth doing.
+            </p>
+
+            <h2>The CMS Agent</h2>
+
+            <p>
+              The CMS Agent can answer questions about the catalog, focus a show
+              in the editor, add a tag, create a new show, or update fields
+              through plain English.
+            </p>
+
+            <figure class="portrait-video">
+              <video
+                src="/walkthrough/assets/cms.mp4"
+                aria-label="The Trueshort CMS with the CMS Agent open."
+                controls
+                muted
+                playsinline
+                preload="metadata"
+                width="616"
+                height="836"
+              ></video>
+              <figcaption>
+                The agent lives inside the CMS, so it can focus and refresh the
+                editor while it works.
+              </figcaption>
+            </figure>
+
+            <p>
+              Giving an agent permission to edit a catalog is useful, but also a
+              pretty good way to create new problems if it has no guardrails.
+              Our agent's tools validate fields and media paths, deletion
+              requires confirmation, and new titles begin in <em>Needs QA</em>.
+            </p>
+
+            <p>
+              Once a change succeeds, the CMS, homepage and watch page refresh
+              from the same DynamoDB catalog.
+            </p>
+
+            <h2>Underneath it</h2>
+
+            <p>
+              Trueshort uses Next.js and React, DynamoDB for catalog, viewer and
+              feedback data, and CDK for the AWS infrastructure. Catalog reads
+              are cached, while CMS and agent writes invalidate the cache.
+              Suspense and route loading states keep the main layouts in place
+              while data arrives.
+            </p>
+          </div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

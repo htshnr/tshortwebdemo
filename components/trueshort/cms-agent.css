@@ -1,0 +1,306 @@
+.cms-agent-frame {
+  overflow: hidden;
+  max-height: min(760px, 100vh);
+  max-height: min(760px, 100dvh);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 0;
+  border-radius: 13px 13px 0 0;
+  background: rgba(27, 28, 36, 0.98);
+  box-shadow:
+    0 32px 100px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(22px) saturate(1.12);
+}
+
+.cms-agent-chat [data-copilotkit] {
+  --background: #1a1b22;
+  --foreground: #f1f1f4;
+  --card: #24252d;
+  --card-foreground: #f1f1f4;
+  --popover: #272832;
+  --popover-foreground: #f1f1f4;
+  --primary: #e8a15f;
+  --primary-foreground: #111219;
+  --secondary: #2b2c36;
+  --secondary-foreground: #e5e5ea;
+  --muted: #292a33;
+  --muted-foreground: #aaaab5;
+  --accent: #313342;
+  --accent-foreground: #f5f5f7;
+  --border: rgba(255, 255, 255, 0.14);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: rgba(234, 156, 88, 0.64);
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(217, 119, 48, 0.15), transparent 16rem),
+    #1a1b22 !important;
+}
+
+.cms-agent-chat [data-copilotkit],
+.cms-agent-chat [data-copilotkit] * {
+  letter-spacing: 0;
+}
+
+.cms-agent-chat [data-copilotkit] [class*="cpk:overflow-auto"],
+.cms-agent-chat [data-copilotkit] [class*="cpk:flex-1"][class*="cpk:flex-col"] {
+  padding-inline: 1rem !important;
+}
+
+.cms-agent-chat [data-copilotkit] [class*="cpk:col-start"],
+.cms-agent-chat [data-copilotkit] [class*="cpk:row-start"],
+.cms-agent-chat [data-copilotkit] [class*="cpk:prose"],
+.cms-agent-chat [data-copilotkit] .cpk-intelligence-pill {
+  margin-inline: 0.625rem !important;
+  max-width: calc(100% - 1.25rem) !important;
+}
+
+.cms-agent-chat [data-copilotkit] [class*="cpk:py-6"] {
+  padding-block: 0.875rem !important;
+}
+
+.cms-agent-chat [data-copilotkit] [class*="cpk:gap-6"] {
+  gap: 0.875rem !important;
+}
+
+.cms-agent-chat [data-copilotkit] [class*="cpk:text-gray-400"],
+.cms-agent-chat [data-copilotkit] [class*="cpk:text-gray-500"],
+.cms-agent-chat [data-copilotkit] [class*="cpk:text-zinc-400"],
+.cms-agent-chat [data-copilotkit] [class*="cpk:text-zinc-500"],
+.cms-agent-chat [data-copilotkit] [class*="cpk:text-muted-foreground"] {
+  color: #b1b1bb !important;
+}
+
+.cms-agent-chat [data-copilotkit] [class*="cpk:prose"] {
+  --tw-prose-body: #e2e2e7;
+  --tw-prose-headings: #f7f7f8;
+  --tw-prose-links: #f2b780;
+  --tw-prose-bold: #f7f7f8;
+  --tw-prose-code: #ededf1;
+  color: #e2e2e7 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.6 !important;
+}
+
+.cms-agent-chat [data-copilotkit] [class*="cpk:bg-white"],
+.cms-agent-chat [data-copilotkit] [class*="cpk:bg-gray-50"],
+.cms-agent-chat [data-copilotkit] [class*="cpk:bg-zinc-50"],
+.cms-agent-chat [data-copilotkit] [data-testid="copilot-tool-render"],
+.cms-agent-chat [data-copilotkit] [data-testid="copilot-tool-render"] > div,
+.cms-agent-chat [data-copilotkit] .cpk-intelligence-pill {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: #262730 !important;
+  color: #f0f0f3 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+}
+
+.cms-agent-chat [data-copilotkit] [data-testid="copilot-tool-render"] {
+  margin-inline: 0.625rem !important;
+  width: calc(100% - 1.25rem) !important;
+}
+
+.cms-agent-chat [data-copilotkit] [data-testid="copilot-tool-render"] > div {
+  border-radius: 9px !important;
+  padding: 0.75rem 0.875rem !important;
+}
+
+.cms-agent-chat [data-copilotkit] [data-testid="copilot-tool-render"] button,
+.cms-agent-chat [data-copilotkit] [data-testid="copilot-tool-render-name"] {
+  color: #e8e8ec !important;
+}
+
+.cms-agent-chat [data-copilotkit] [data-testid="copilot-tool-render-status"] {
+  border: 1px solid rgba(52, 211, 153, 0.25) !important;
+  background: rgba(16, 185, 129, 0.1) !important;
+  color: #a7f3d0 !important;
+}
+
+.cms-agent-chat [data-copilotkit] [class*="cpk:rounded-2xl"],
+.cms-agent-chat [data-copilotkit] [class*="cpk:rounded-xl"],
+.cms-agent-chat [data-copilotkit] form:has(textarea) {
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: #292a34 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+}
+
+.cms-agent-chat [data-copilotkit] div:has(> textarea) {
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.cms-agent-chat [data-copilotkit] [class*="cpk:px-0"] {
+  padding-inline: 0.625rem !important;
+}
+
+.cms-agent-chat [data-copilotkit] textarea,
+.cms-agent-chat [data-copilotkit] input {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  box-shadow: none !important;
+}
+
+.cms-agent-chat [data-copilotkit] textarea {
+  min-height: 42px;
+  border: 0 !important;
+  border-radius: 9px !important;
+  outline: none !important;
+  background: transparent !important;
+  color: #f3f3f5 !important;
+}
+
+.cms-agent-chat [data-copilotkit] textarea::placeholder,
+.cms-agent-chat [data-copilotkit] input::placeholder {
+  color: #a0a0ab !important;
+}
+
+.cms-agent-chat [data-copilotkit] [role="button"],
+.cms-agent-chat [data-copilotkit] button {
+  border-radius: 8px;
+}
+
+.cms-agent-chat [data-copilotkit] pre {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 8px;
+  background: #14151b !important;
+  color: #ededf1 !important;
+}
+
+.cms-agent-chat [data-copilotkit] code {
+  color: #dedee4;
+}
+
+.cms-agent-chat [data-copilotkit] blockquote,
+.cms-agent-chat [data-copilotkit] th,
+.cms-agent-chat [data-copilotkit] td {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.cms-agent-chat [data-copilotkit] [class*="cpk:text-xs"][class*="cpk:text-center"],
+.cms-agent-chat [data-copilotkit] [class*="cpk:text-sm"][class*="cpk:text-center"] {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.cms-agent-suggestions {
+  width: min(100%, 24rem);
+  margin-top: 2.75rem;
+  padding-inline: 0.125rem;
+}
+
+.cms-agent-suggestions-heading {
+  margin: 0 0 0.75rem;
+  color: #aaaab5;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.cms-agent-suggestions-list {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.cms-agent-suggestion {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.145);
+  border-radius: 10px !important;
+  padding: 0.45rem 0.625rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.065), transparent),
+    rgba(38, 39, 49, 0.96);
+  color: #eeeef2;
+  text-align: left;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 7px 20px rgba(0, 0, 0, 0.18);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.cms-agent-suggestion:hover {
+  border-color: rgba(234, 156, 88, 0.5);
+  background:
+    linear-gradient(180deg, rgba(217, 119, 48, 0.16), transparent),
+    rgba(45, 46, 58, 0.98);
+  color: #fafafa;
+  transform: translateY(-1px);
+}
+
+.cms-agent-suggestion:focus-visible {
+  outline: 2px solid rgba(234, 156, 88, 0.76);
+  outline-offset: 2px;
+}
+
+.cms-agent-suggestion:disabled {
+  cursor: wait;
+  opacity: 0.55;
+  transform: none;
+}
+
+.cms-agent-suggestion-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(234, 156, 88, 0.36);
+  border-radius: 8px;
+  background: rgba(217, 119, 48, 0.21);
+  color: #ffd2aa;
+}
+
+.cms-agent-suggestion-icon svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.cms-agent-suggestion-label {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 540;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cms-agent-suggestion-arrow {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: #9696a2;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.cms-agent-suggestion:hover .cms-agent-suggestion-arrow {
+  color: #f0ad70;
+  transform: translate(1px, -1px);
+}
+
+@media (max-width: 767px) {
+  .cms-agent-frame {
+    max-height: 100vh;
+    max-height: 100dvh;
+    border-radius: 13px 13px 0 0;
+  }
+
+  .cms-agent-chat [data-copilotkit] textarea,
+  .cms-agent-chat [data-copilotkit] input {
+    font-size: 1rem;
+  }
+}
